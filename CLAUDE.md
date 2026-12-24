@@ -1,0 +1,50 @@
+# Spotube
+
+Converte playlists do Spotify em playlists do YouTube. Uso pessoal.
+Planejamento, arquitetura e regras de negócio: `docs/planejamento.md`.
+
+## Stack
+Vite + React + TypeScript (SPA), Vercel Functions (Node) em `api/`, Vitest, deploy na Vercel.
+Gerenciador de pacotes: **pnpm** (nunca usar npm/yarn nem commitar `package-lock.json`/`yarn.lock`).
+
+## Comandos
+- `pnpm install`
+- `pnpm dev`: só o front (Vite, http://localhost:5173)
+- `pnpm dlx vercel dev`: front + functions juntos (use para testar o fluxo completo)
+- `pnpm test` / `pnpm test <arquivo>`: Vitest (prefira rodar só o teste afetado)
+- `pnpm typecheck`: `tsc -b` (project references: `tsconfig.app.json` para `src/`, `tsconfig.node.json` para `api/`, `shared/` e testes)
+- `pnpm build`: typecheck + build de produção em `dist/`
+- `pnpm lint`
+
+Antes de considerar uma tarefa concluída: `pnpm typecheck && pnpm lint && pnpm test`.
+
+## Estrutura
+- `src/`: frontend React
+- `api/`: Vercel Functions; cada arquivo vira uma rota. Arquivos/pastas com prefixo `_` (ex.: `api/_lib/`) não viram rota
+- `shared/`: tipos e lógica pura usados pelo front e pelas functions
+- `tests/fixtures/`: respostas HTTP salvas usadas nos testes
+- `docs/`: planejamento e decisões
+
+## Estilo de código
+- TypeScript `strict`; sem `any` (use `unknown` + validação).
+- ES modules, imports nomeados.
+- Validar o body das functions com `zod`.
+- Lógica de domínio em funções puras em `shared/`, sem I/O.
+- Dependências externas não oficiais ficam isoladas atrás de uma interface em `api/_lib/`.
+- Em `api/` e `shared/`, imports relativos usam extensão `.js` (`import { x } from '../shared/types.js'`): essas pastas são checadas com `moduleResolution: NodeNext` e as functions rodam como ESM no Node.
+- Functions usam a API Web padrão: `export function GET(request: Request): Response`.
+
+## Testes
+- Vitest. Arquivos `*.test.ts` ficam ao lado do código testado.
+- Testes nunca acessam a rede: use as fixtures de `tests/fixtures/`.
+- Todo bug corrigido ganha um caso de teste.
+
+## Ambiente
+- Copie `.env.example` para `.env.local`. Nunca commitar `.env*` (exceto `.env.example`).
+- Variáveis com prefixo `VITE_` vão para o bundle do navegador: **nunca** colocar segredos nelas.
+- `pnpm dev` não executa as functions de `api/`; use `pnpm dlx vercel dev`.
+- Node 22+ (`.nvmrc`).
+- TypeScript fixado em `~6.0`: o typescript-eslint ainda não suporta TS 6.1+/7. Não atualizar sem checar `pnpm peers check`.
+
+## Git
+- Commits pequenos, mensagens no padrão Conventional Commits (`feat:`, `fix:`, `chore:`...).

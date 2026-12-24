@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+.vercel
+*.tsbuildinfo
+
+# env (só o exemplo é versionado)
+.env*
+!.env.example
+
+# logs / editor
+*.log
+.DS_Store
+.idea
