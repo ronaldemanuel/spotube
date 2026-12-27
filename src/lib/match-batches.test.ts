@@ -98,8 +98,8 @@ describe('matchInBatches', () => {
     expect(maxInFlight).toBe(2);
   });
 
-  it('usa concorrência 2 por padrão', async () => {
-    const tracks = makeTracks(20);
+  it('envia um lote por vez por padrão', async () => {
+    const tracks = makeTracks(15);
     const pending: Deferred<MatchResult[]>[] = [];
     const matchBatch = vi.fn(() => {
       const d = deferred<MatchResult[]>();
@@ -108,19 +108,13 @@ describe('matchInBatches', () => {
     });
 
     const promise = matchInBatches(tracks, { matchBatch });
-    await flush();
-    expect(pending).toHaveLength(2);
+    for (let batch = 0; batch < 3; batch++) {
+      await flush();
+      expect(pending).toHaveLength(batch + 1);
+      pending[batch]?.resolve(okResults(tracks.slice(batch * 5, batch * 5 + 5)));
+    }
 
-    pending[0]?.resolve(okResults(tracks.slice(0, 5)));
-    await flush();
-    expect(pending).toHaveLength(3);
-
-    pending[1]?.resolve(okResults(tracks.slice(5, 10)));
-    pending[2]?.resolve(okResults(tracks.slice(10, 15)));
-    await flush();
-    pending[3]?.resolve(okResults(tracks.slice(15, 20)));
-
-    expect(await promise).toHaveLength(20);
+    expect(await promise).toHaveLength(15);
   });
 
   it('informa o progresso em faixas após cada lote', async () => {

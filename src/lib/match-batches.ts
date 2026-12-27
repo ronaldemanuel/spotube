@@ -10,7 +10,8 @@ export type MatchInBatchesOptions = {
   concurrency?: number;
 };
 
-const DEFAULT_CONCURRENCY = 2;
+// O servidor espaça as buscas; mais lotes em voo só aumentariam a fila e o risco de bloqueio.
+const DEFAULT_CONCURRENCY = 1;
 const GENERIC_ERROR = 'A busca desta faixa falhou.';
 
 /**

@@ -1,9 +1,10 @@
 import { matchRequestSchema, type MatchResponse } from '../shared/api.js';
 import { errorResponse } from './_lib/http.js';
 import { matchTracks } from './_lib/match-tracks.js';
+import { createPoliteSearcher } from './_lib/polite-searcher.js';
 import { MusicSearchError, createYtMusicSearcher } from './_lib/ytmusic.js';
 
-const searcher = createYtMusicSearcher();
+const searcher = createPoliteSearcher(createYtMusicSearcher());
 
 export async function POST(request: Request): Promise<Response> {
   let json: unknown;

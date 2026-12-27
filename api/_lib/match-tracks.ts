@@ -7,7 +7,7 @@ import { MusicSearchError, type MusicSearcher } from './ytmusic.js';
 /** Buscas em paralelo no YouTube Music; mais que isso aumenta o risco de bloqueio. */
 const CONCURRENCY = 3;
 
-const BLOCKED_MESSAGE = 'O YouTube Music bloqueou as buscas. Tente novamente mais tarde.';
+const BLOCKED_MESSAGE = 'O YouTube Music recusou as buscas por excesso de volume. Espere um pouco e tente de novo.';
 const UNAVAILABLE_MESSAGE = 'Não foi possível consultar o YouTube Music agora. Tente novamente.';
 
 type Outcome = { ok: true; result: MatchResult } | { ok: false; track: Track; cause: unknown };
