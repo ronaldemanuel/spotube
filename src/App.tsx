@@ -9,12 +9,13 @@ import { PlaylistForm } from './components/create/PlaylistForm';
 import { ResultSummary } from './components/create/ResultSummary';
 import { ResumeBanner } from './components/create/ResumeBanner';
 import { useConversion, type ConversionDeps } from './hooks/useConversion';
+import { readGoogleClientId } from './lib/config';
 import { DAILY_QUOTA, estimateUnits } from './lib/quota';
 import { selectErrorIndices, selectIncluded, type ConversionState } from './state/conversion';
 
 export type AppProps = { deps?: ConversionDeps; googleConfigured?: boolean };
 
-const defaultGoogleConfigured = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim());
+const defaultGoogleConfigured = readGoogleClientId() !== '';
 
 const NOTICE_CONFIG = 'Dá para converter e revisar, mas criar a playlist exige configurar o Client ID do Google (ver README).';
 

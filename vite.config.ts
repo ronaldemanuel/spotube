@@ -14,7 +14,7 @@ export default defineConfig({
         test: {
           name: 'node',
           environment: 'node',
-          include: ['{api,shared,scripts,tests}/**/*.test.ts'],
+          include: ['{api,server,shared,scripts,tests}/**/*.test.ts'],
         },
       },
       {

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState }
 import { fetchPlaylist, matchTracks, ApiRequestError } from '../lib/api';
 import { matchInBatches } from '../lib/match-batches';
 import { createJob, runJob } from '../lib/playlist-job';
+import { readGoogleClientId } from '../lib/config';
 import { createGoogleAuth } from '../lib/google-auth';
 import { createJobStorage } from '../lib/job-storage';
 import { createYouTubeClient } from '../lib/youtube';
@@ -63,7 +64,7 @@ const GENERIC_ERROR_MESSAGE = 'Algo deu errado. Tente de novo.';
 const defaultDeps: ConversionDeps = {
   fetchPlaylist,
   matchTracks,
-  auth: createGoogleAuth(import.meta.env.VITE_GOOGLE_CLIENT_ID),
+  auth: createGoogleAuth(readGoogleClientId()),
   youtube: createYouTubeClient(),
   storage: createJobStorage(),
 };

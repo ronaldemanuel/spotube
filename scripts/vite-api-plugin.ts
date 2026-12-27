@@ -7,7 +7,7 @@ import type { Plugin } from 'vite';
 
 type Handler = (request: Request) => Response | Promise<Response>;
 
-/** `/api/a/b?x=1` → `/api/a/b.ts`; null se não for uma rota válida (mesma regra da Vercel para `_`). */
+/** `/api/a/b?x=1` → `/api/a/b.ts`; null se não for uma rota válida (nomes com prefixo `_` não viram rota). */
 export function resolveApiFile(url: string): string | null {
   const pathname = url.split('?')[0] ?? '';
   if (!/^\/api(\/[A-Za-z0-9][A-Za-z0-9-]*)+$/.test(pathname)) return null;
@@ -34,7 +34,7 @@ async function sendResponse(res: ServerResponse, response: Response): Promise<vo
   res.end(Buffer.from(await response.arrayBuffer()));
 }
 
-/** Faz `pnpm dev` executar as Vercel Functions de `api/`, sem precisar do `vercel dev`. */
+/** Faz `pnpm dev` executar as functions de `api/`. Em produção, quem faz isso é `server/app.ts`. */
 export function apiPlugin(): Plugin {
   return {
     name: 'spotube-api',
