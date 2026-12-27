@@ -9,6 +9,8 @@ export type PlaylistFormProps = {
   estimatedUnits: number;
   dailyLimit: number;
   busy?: boolean;
+  /** Uma nova busca de faixas está em andamento: não dá para criar ainda. */
+  waiting?: boolean;
   onSubmit: (draft: PlaylistDraft) => void;
   onBack?: () => void;
 };
@@ -53,6 +55,7 @@ export function PlaylistForm({
   estimatedUnits,
   dailyLimit,
   busy = false,
+  waiting = false,
   onSubmit,
   onBack,
 }: PlaylistFormProps) {
@@ -171,9 +174,10 @@ export function PlaylistForm({
       )}
 
       {trackCount === 0 && <p className="field-hint">Nenhuma faixa selecionada.</p>}
+      {waiting && <p className="field-hint">Aguarde a nova busca terminar.</p>}
 
       <div className="actions">
-        <button type="submit" className="btn-primary" disabled={busy || trackCount === 0}>
+        <button type="submit" className="btn-primary" disabled={busy || waiting || trackCount === 0}>
           {busy ? 'Criando…' : 'Criar playlist'}
         </button>
         {onBack && (

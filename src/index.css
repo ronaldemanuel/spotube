@@ -157,6 +157,15 @@ button:disabled {
   background: var(--accent-hover);
 }
 
+/* Link com cara de botão: sem isto, `a:hover` pinta o texto da mesma cor do fundo. */
+a.btn {
+  text-decoration: none;
+}
+
+a.btn-primary:hover {
+  color: var(--on-accent);
+}
+
 .btn-quiet {
   border-color: transparent;
   background: transparent;
@@ -435,6 +444,19 @@ legend {
   contain-intrinsic-size: auto 6rem;
 }
 
+/* O fundo colorido das linhas das pontas não pode passar dos cantos arredondados da lista. */
+.review-row:first-child {
+  border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0;
+}
+
+.review-row:last-child {
+  border-radius: 0 0 calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px);
+}
+
+.review-row:only-child {
+  border-radius: calc(var(--radius-card) - 1px);
+}
+
 .review-row + .review-row {
   border-top: 1px solid var(--line);
 }
@@ -456,6 +478,7 @@ legend {
 }
 
 .review-row.is-removed {
+  --tone: var(--muted);
   background: var(--surface-2);
 }
 

@@ -17,7 +17,8 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'], channel: 'chrome' } },
   ],
   webServer: {
-    command: `pnpm exec vite --port ${PORT}`,
+    // Chamado direto pelo node: via `pnpm exec` o Vite sobrevive ao encerramento e a execução trava.
+    command: `node node_modules/vite/bin/vite.js --port ${PORT}`,
     url: `http://localhost:${PORT}`,
     env: { VITE_GOOGLE_CLIENT_ID: 'e2e-client-id' },
     reuseExistingServer: false,

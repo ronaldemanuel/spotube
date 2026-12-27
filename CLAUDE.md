@@ -9,9 +9,10 @@ Gerenciador de pacotes: **pnpm** (nunca usar npm/yarn nem commitar `package-lock
 
 ## Comandos
 - `pnpm install`
-- `pnpm dev`: só o front (Vite, http://localhost:5173)
-- `pnpm dlx vercel dev`: front + functions juntos (use para testar o fluxo completo)
+- `pnpm dev`: front + functions de `api/` (plugin do Vite, sem Vercel; http://localhost:5173)
+- `pnpm dlx vercel dev`: opcional, mesmo fluxo pelo ambiente da Vercel
 - `pnpm test` / `pnpm test <arquivo>`: Vitest (prefira rodar só o teste afetado)
+- `pnpm test:e2e`: Playwright com o Chrome do sistema (sobe o próprio servidor na porta 5174); tudo simulado, `e2e/` também não acessa a rede
 - `pnpm typecheck`: `tsc -b` (project references: `tsconfig.app.json` para `src/`, `tsconfig.node.json` para `api/`, `shared/` e testes)
 - `pnpm build`: typecheck + build de produção em `dist/`
 - `pnpm lint`
@@ -36,13 +37,14 @@ Antes de considerar uma tarefa concluída: `pnpm typecheck && pnpm lint && pnpm 
 
 ## Testes
 - Vitest. Arquivos `*.test.ts` ficam ao lado do código testado.
-- Testes nunca acessam a rede: use as fixtures de `tests/fixtures/`.
+- Testes nunca acessam a rede: use as fixtures de `tests/fixtures/`. Vale também para `e2e/`.
 - Todo bug corrigido ganha um caso de teste.
 
 ## Ambiente
 - Copie `.env.example` para `.env.local`. Nunca commitar `.env*` (exceto `.env.example`).
 - Variáveis com prefixo `VITE_` vão para o bundle do navegador: **nunca** colocar segredos nelas.
-- `pnpm dev` não executa as functions de `api/`; use `pnpm dlx vercel dev`.
+- `pnpm dev` já executa as functions de `api/`; `vercel dev` é opcional.
+- Não fazer buscas em rajada no YouTube Music: já houve bloqueio (HTTP 403) da rede do dono.
 - Node 22+ (`.nvmrc`).
 - TypeScript fixado em `~6.0`: o typescript-eslint ainda não suporta TS 6.1+/7. Não atualizar sem checar `pnpm peers check`.
 

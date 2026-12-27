@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import type { HealthResponse, MatchResult, Track } from '../../shared/types';
+import type { MatchResult, Track } from '../../shared/types';
 import {
   apiErrorSchema,
   matchResponseSchema,
@@ -19,12 +19,6 @@ export class ApiRequestError extends Error {
     this.name = 'ApiRequestError';
     this.code = code;
   }
-}
-
-export async function getHealth(): Promise<HealthResponse> {
-  const res = await fetch('/api/health');
-  if (!res.ok) throw new Error(`Health check falhou: ${res.status}`);
-  return (await res.json()) as HealthResponse;
 }
 
 export function fetchPlaylist(url: string, signal?: AbortSignal): Promise<PlaylistResponse> {

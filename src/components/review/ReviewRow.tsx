@@ -47,7 +47,11 @@ export const ReviewRow = memo(function ReviewRow({
   };
 
   return (
-    <li className={removed ? 'review-row is-removed' : 'review-row'} data-status={status}>
+    <li
+      className={removed ? 'review-row is-removed' : 'review-row'}
+      data-index={index}
+      data-status={status}
+    >
       <div className="track-original">
         <span className="track-title">{track.title}</span>
         <span className="track-artists">{track.artists.join(', ')}</span>

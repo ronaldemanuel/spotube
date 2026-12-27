@@ -191,6 +191,13 @@ describe('PlaylistForm', () => {
     expect(onBack).toHaveBeenCalledTimes(1);
   });
 
+  it('desabilita o envio e explica o motivo enquanto espera uma nova busca', () => {
+    renderForm({ waiting: true });
+
+    expect(screen.getByRole('button', { name: 'Criar playlist' })).toBeDisabled();
+    expect(screen.getByText('Aguarde a nova busca terminar.')).toBeInTheDocument();
+  });
+
   it('não mostra Começar de novo sem onBack', () => {
     renderForm();
 

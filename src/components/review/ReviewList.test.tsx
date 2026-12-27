@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -272,5 +273,86 @@ describe('ReviewList', () => {
 
     expect(screen.getByText('Nenhuma faixa para revisar.')).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent('0 de 0 faixas entram na playlist');
+  });
+});
+
+/** Resultado em baixa confiança: precisa de atenção e mostra "Confirmar este vídeo". */
+function doubtful(title: string): MatchResult {
+  return result(title, { confidence: 0.4 });
+}
+
+/** Mantém results e removed em estado real, como a tela de verdade. */
+function Harness({ initial }: { initial: MatchResult[] }) {
+  const [results, setResults] = useState(initial);
+  const [removed, setRemoved] = useState<ReadonlySet<number>>(new Set());
+  return (
+    <ReviewList
+      results={results}
+      removed={removed}
+      retrying={false}
+      onSelectCandidate={(index) =>
+        setResults((prev) => prev.map((item, i) => (i === index ? { ...item, resolvedBy: 'user' } : item)))
+      }
+      onToggleRemoved={(index) =>
+        setRemoved((prev) => {
+          const next = new Set(prev);
+          if (next.has(index)) next.delete(index);
+          else next.add(index);
+          return next;
+        })
+      }
+      onRetryErrors={() => undefined}
+    />
+  );
+}
+
+describe('foco ao sumir a linha com o filtro "Só duvidosas"', () => {
+  it('ao remover, o foco vai para o primeiro botão da próxima linha visível', async () => {
+    const user = userEvent.setup();
+    render(<Harness initial={[doubtful('Faixa A'), doubtful('Faixa B'), doubtful('Faixa C')]} />);
+    await user.click(screen.getByRole('checkbox', { name: /Só duvidosas/ }));
+
+    await user.click(screen.getByRole('button', { name: 'Remover Faixa B' }));
+
+    expect(screen.getByRole('button', { name: 'Confirmar este vídeo para Faixa C' })).toHaveFocus();
+  });
+
+  it('ao remover a última, o foco vai para a linha anterior', async () => {
+    const user = userEvent.setup();
+    render(<Harness initial={[doubtful('Faixa A'), doubtful('Faixa B'), doubtful('Faixa C')]} />);
+    await user.click(screen.getByRole('checkbox', { name: /Só duvidosas/ }));
+
+    await user.click(screen.getByRole('button', { name: 'Remover Faixa C' }));
+
+    expect(screen.getByRole('button', { name: 'Confirmar este vídeo para Faixa B' })).toHaveFocus();
+  });
+
+  it('ao esvaziar a lista, o foco vai para o checkbox do filtro', async () => {
+    const user = userEvent.setup();
+    render(<Harness initial={[doubtful('Faixa A')]} />);
+    await user.click(screen.getByRole('checkbox', { name: /Só duvidosas/ }));
+
+    await user.click(screen.getByRole('button', { name: 'Remover Faixa A' }));
+
+    expect(screen.getByRole('checkbox', { name: /Só duvidosas/ })).toHaveFocus();
+  });
+
+  it('ao confirmar um vídeo que some do filtro, o foco vai para a próxima linha', async () => {
+    const user = userEvent.setup();
+    render(<Harness initial={[doubtful('Faixa A'), doubtful('Faixa B')]} />);
+    await user.click(screen.getByRole('checkbox', { name: /Só duvidosas/ }));
+
+    await user.click(screen.getByRole('button', { name: 'Confirmar este vídeo para Faixa A' }));
+
+    expect(screen.getByRole('button', { name: 'Confirmar este vídeo para Faixa B' })).toHaveFocus();
+  });
+
+  it('sem o filtro, remover mantém o foco no próprio botão (não rouba foco)', async () => {
+    const user = userEvent.setup();
+    render(<Harness initial={[doubtful('Faixa A'), doubtful('Faixa B')]} />);
+
+    await user.click(screen.getByRole('button', { name: 'Remover Faixa A' }));
+
+    expect(screen.getByRole('button', { name: 'Restaurar Faixa A' })).toHaveFocus();
   });
 });
