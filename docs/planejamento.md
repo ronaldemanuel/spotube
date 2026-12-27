@@ -25,8 +25,12 @@ mostra os casamentos para revisão e cria a playlist na conta do YouTube do usu�
 | Escrita no YouTube | YouTube Data API v3 oficial com OAuth 2.0 | Apenas chave de API | Chave de API não pode escrever na conta do usuário |
 | Autenticação Google | Google Identity Services, *token model*, no navegador | Authorization Code com backend | Não exige segredo no servidor. O token dura cerca de 1h e não há refresh token; para uso pessoal, tudo bem |
 | Frontend | Vite + React + TS (SPA) | Next.js | Sem SSR, SEO ou rotas complexas; o Next só acrescentaria complexidade |
-| Backend | Vercel Functions (Node) em `api/` | Servidor dedicado | Só é necessário para o que o navegador não faz por CORS (embed do Spotify e YT Music) |
-| Deploy | Vercel Hobby (gratuito) | Cloudflare Pages, Netlify | Suporta Vite + `/api` sem configuração extra. Cloudflare é alternativa, mas a compatibilidade do `youtubei.js` com Workers não foi verificada |
+| Backend | Functions (Node, API Web padrão) em `api/`, servidas em produção por um processo Hono (`server/`) que também entrega o front | Vercel Functions | Só é necessário para o que o navegador não faz por CORS (embed do Spotify e YT Music). Uma origem só, sem CORS |
+| Deploy | Container Docker no home lab (CasaOS); a mesma imagem serve para uma VPS | Vercel; Node direto na VPS | Roda em máquina do dono, com IP residencial. Processo único e contínuo, então o limite de ritmo em memória vale para todas as buscas. Sem container, a instalação seria manual e não serviria para o CasaOS |
+| Imagem | GitHub Actions publica no GHCR (amd64 e arm64) | Build no servidor | O servidor só baixa a imagem pronta, já testada |
+| HTTPS | Tailscale Serve | Domínio próprio com Caddy, Cloudflare Tunnel | O Google só aceita login por HTTPS com domínio (ou `localhost`), nunca por `http://IP`. O Tailscale dá isso de graça, sem expor o app na internet |
+| Client ID no container | Lido ao iniciar e colocado em uma meta do `index.html` | Embutir no build | A mesma imagem serve para qualquer configuração |
+| Acesso ao app | Senha opcional (Basic Auth) por variável de ambiente | Sistema de login | Suficiente para uso pessoal; evita que terceiros gastem buscas pelo IP do dono se o app ficar público |
 | LLM | **Opcional**, desligado por padrão, só para desempate. Ainda não implementada | LLM no fluxo principal | O casamento determinístico deve resolver a maioria das faixas. A LLM adiciona custo e latência |
 
 ## 3. Fluxo
@@ -143,8 +147,8 @@ type MatchResult = {
 **Google Cloud**
 1. Criar um projeto e ativar a **YouTube Data API v3**.
 2. Tela de consentimento OAuth: tipo *External*, status **Testing**; adicionar os e-mails dos usuários como *test users* (máx. 100). Dispensa a verificação do Google.
-3. Criar credencial **OAuth Client ID → Web application** com as origens JavaScript `http://localhost:5173` (usada pelo `pnpm dev`), `http://localhost:3000` (só se usar `vercel dev`) e o domínio da Vercel.
-4. Colocar o Client ID em `.env.local` (`VITE_GOOGLE_CLIENT_ID`) e reiniciar o `pnpm dev`.
+3. Criar credencial **OAuth Client ID → Web application** com as origens JavaScript `http://localhost:5173` (usada pelo `pnpm dev`) e o endereço HTTPS do servidor (`https://<maquina>.<rede>.ts.net`).
+4. Colocar o Client ID em `.env.local` (`VITE_GOOGLE_CLIENT_ID`) e reiniciar o `pnpm dev`. No container, a variável é `GOOGLE_CLIENT_ID`.
 
 **Spotify**: nenhuma credencial.
 
@@ -152,7 +156,9 @@ type MatchResult = {
 
 | Variável | Onde | Obrigatória |
 |---|---|---|
-| `VITE_GOOGLE_CLIENT_ID` | Front (público) | Sim, para criar playlists |
+| `VITE_GOOGLE_CLIENT_ID` | Front no `pnpm dev` (público) | Sim, para criar playlists |
+| `GOOGLE_CLIENT_ID` | Container (público) | Sim, para criar playlists |
+| `BASIC_AUTH_USER`, `BASIC_AUTH_PASSWORD` | Container (segredo) | Não |
 | `LLM_API_KEY` | Functions (segredo) | Não (ainda não usada) |
 
 ## 8. Riscos
@@ -161,26 +167,27 @@ type MatchResult = {
 |---|---|
 | O formato do embed do Spotify muda | Parser isolado + teste com fixture; mensagem clara ao usuário |
 | **Confirmado:** o embed limita a playlist a **100 faixas**, sem paginação | O app avisa que a playlist pode estar truncada (as 100 primeiras são usadas) em vez de truncar em silêncio |
-| **Confirmado:** o YouTube Music bloqueou (HTTP 403) a rede residencial do dono, mesmo fora de datacenter, depois de cerca de 100 buscas em rajada em poucos minutos | Mitigação em `api/_lib/polite-searcher.ts`: 1 busca por segundo, cache em memória, pausa de 5 min após bloqueio. **Eficácia ainda não verificada.** Se bloquear: parar e esperar (de minutos a horas), sem ficar tentando; os resultados já encontrados permanecem na revisão e, depois, usar "Tentar de novo". Ainda não testado a partir de IPs da Vercel (fase 6). Plano B: `search.list` com limite baixo, rodar o match localmente ou outro provedor |
+| **Confirmado:** o YouTube Music bloqueou (HTTP 403) a rede residencial do dono, mesmo fora de datacenter, depois de cerca de 100 buscas em rajada em poucos minutos | Mitigação em `api/_lib/polite-searcher.ts`: 1 busca por segundo, cache em memória, pausa de 5 min após bloqueio. **Eficácia ainda não verificada.** Se bloquear: parar e esperar (de minutos a horas), sem ficar tentando; os resultados já encontrados permanecem na revisão e, depois, usar "Tentar de novo". Ainda não testado a partir de IPs de VPS, que tendem a ser mais bloqueados. Plano B: `search.list` com limite baixo, rodar no home lab ou localmente |
 | Termos de uso (embed e `youtubei.js` não são acesso oficial) | Uso pessoal e com baixo volume; não escalar |
 | O token do Google expira (~1h) no meio de uma playlist grande | O token é tratado como vencido 60 s antes e um novo é pedido no próximo uso (`src/lib/google-auth.ts`); se o navegador bloquear o popup, a criação pausa e "Reconectar" continua. Progresso salvo em `localStorage` |
 
 ## 9. Roadmap
 
-- [x] **Fase 0 — Scaffold:** Vite + React + TS com pnpm, Vitest, ESLint, `tsconfig` strict, `vercel.json`, `.env.example`, `.gitignore`, `git init`.
+- [x] **Fase 0 — Scaffold:** Vite + React + TS com pnpm, Vitest, ESLint, `tsconfig` strict, `.env.example`, `.gitignore`, `git init`.
 - [x] **Fase 1 — Leitura do Spotify:** extração do ID, parser do embed, fixture e teste. Limite verificado: 100 faixas, sem paginação.
 - [x] **Fase 2 — Casamento puro:** `normalize.ts` e `score.ts` com testes de casos reais (versões ao vivo, feat., remaster, títulos em PT).
-- [x] **Fase 3 — `api/match`:** integração com o `youtubei.js` e proteção de ritmo. **Pendente:** a validação em deploy na Vercel não foi feita (junto com a fase 6).
+- [x] **Fase 3 — `api/match`:** integração com o `youtubei.js` e proteção de ritmo.
 - [x] **Fase 4 — UI:** entrada do link, progresso por lotes, tela de revisão.
 - [x] **Fase 5 — YouTube:** login GIS, criação da playlist, inserção sequencial, retomada e estimativa de cota. Uso real confirmado pelo dono em 27/12/2026; os testes automatizados continuam simulados.
-- [ ] **Fase 6 — Deploy:** Vercel + variáveis de ambiente + origens OAuth. Antes do deploy, criar `.vercelignore` para excluir os `*.test.ts` de `api/`.
+- [ ] **Fase 6 — Deploy:** imagem Docker, `compose.yaml` e publicação no GHCR prontos; container testado localmente em 27/12/2026, com uma leitura real do Spotify e uma busca real no YouTube Music. **Pendente:** instalar no servidor, configurar o Tailscale e a origem OAuth (passo a passo no `README.md`).
 - [ ] **Fase 7 (opcional) — LLM:** `api/resolve` com saída JSON validada.
 
 ## 10. Questões em aberto
 
 - ~~O embed do Spotify limita a quantidade de faixas? Dá para paginar?~~ **Respondida:** limita a 100 faixas e não tem paginação.
 - A mitigação de ritmo (`polite-searcher`) evita o bloqueio do YouTube Music? Ainda não verificado.
-- O `youtubei.js` funciona a partir dos IPs da Vercel? Pendente da fase 6.
+- O login do Google funciona pelo endereço `.ts.net`? Pendente da fase 6.
+- O `youtubei.js` funciona a partir do IP de uma VPS? Só importa se o app sair do home lab.
 - Qual provedor e modelo de LLM usar, se a fase 7 for necessária?
 - Aceitar também links de **álbum** do Spotify (o embed é parecido)?
 
