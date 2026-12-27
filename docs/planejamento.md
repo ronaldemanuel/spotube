@@ -172,7 +172,7 @@ type MatchResult = {
 - [x] **Fase 2 — Casamento puro:** `normalize.ts` e `score.ts` com testes de casos reais (versões ao vivo, feat., remaster, títulos em PT).
 - [x] **Fase 3 — `api/match`:** integração com o `youtubei.js` e proteção de ritmo. **Pendente:** a validação em deploy na Vercel não foi feita (junto com a fase 6).
 - [x] **Fase 4 — UI:** entrada do link, progresso por lotes, tela de revisão.
-- [x] **Fase 5 — YouTube:** login GIS, criação da playlist, inserção sequencial, retomada e estimativa de cota. **Pendente:** o teste real de escrita no YouTube (depende do Client ID do Google); hoje só há testes simulados.
+- [x] **Fase 5 — YouTube:** login GIS, criação da playlist, inserção sequencial, retomada e estimativa de cota. Uso real confirmado pelo dono em 27/12/2026; os testes automatizados continuam simulados.
 - [ ] **Fase 6 — Deploy:** Vercel + variáveis de ambiente + origens OAuth. Antes do deploy, criar `.vercelignore` para excluir os `*.test.ts` de `api/`.
 - [ ] **Fase 7 (opcional) — LLM:** `api/resolve` com saída JSON validada.
 

@@ -2,7 +2,7 @@
 
 Converte playlists do Spotify em playlists do YouTube, respeitando o artista e a versão de cada faixa (ao vivo, remix, acústico etc.). Projeto de uso pessoal.
 
-> **Status:** MVP local implementado e testado com simulações (testes unitários e testes E2E simulados). Ainda **não testado**: a criação real de playlist na sua conta do YouTube, que depende do Client ID do Google (veja [Credenciais do Google](#credenciais-do-google)). O deploy na Vercel também ainda não foi validado.
+> **Status:** MVP local funcionando, com a criação real de playlists no YouTube confirmada pelo dono em 27/12/2026. Exige um Client ID do Google (veja [Credenciais do Google](#credenciais-do-google)). O deploy na Vercel ainda não foi validado.
 
 ## Como funciona
 
@@ -132,8 +132,8 @@ docs/             planejamento e decisões
 - [x] Algoritmo de casamento de faixas
 - [x] Busca no YouTube Music (com ritmo limitado; bloqueio confirmado)
 - [x] Interface de revisão
-- [x] Criação da playlist no YouTube (implementada; falta o teste real com o Client ID)
-- [ ] Teste real de escrita no YouTube
+- [x] Criação da playlist no YouTube
+- [x] Teste real de escrita no YouTube
 - [ ] Confirmar a mitigação do bloqueio do YouTube Music
 - [ ] Deploy na Vercel (inclui validar as functions e o YouTube Music a partir da Vercel)
 - [ ] Desempate por LLM (opcional)
