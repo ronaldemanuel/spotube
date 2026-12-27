@@ -20,5 +20,5 @@
     "noFallthroughCasesInSwitch": true
   },
   "include": ["src", "shared"],
-  "exclude": ["**/*.test.ts", "**/*.test.tsx"]
+  "exclude": ["shared/**/*.test.ts"]
 }

@@ -1,0 +1,584 @@
+{
+  "songs": {
+    "query": "Duran Duran Hungry Like the Wolf",
+    "type": "song",
+    "contents": [
+      {
+        "type": "MusicResponsiveListItem",
+        "item_type": "song",
+        "id": "qumO-vBey2Q",
+        "title": "Hungry Like the Wolf",
+        "artists": [
+          {
+            "name": "Duran Duran",
+            "channel_id": "UC7d6hou24HcG5sA2lwTgV0A"
+          }
+        ],
+        "duration": {
+          "text": "3:30",
+          "seconds": 210
+        },
+        "album": {
+          "id": "MPREb_WZvCpuqjdpz",
+          "name": "Hungry Like the Wolf"
+        },
+        "thumbnail": {
+          "contents": [
+            {
+              "url": "https://yt3.googleusercontent.com/uXKK35cXD2s-R01LA8keANLGHZgNLVntHl7qjdjdGJwTd77BsZUDXCGdfzlcWYtE8RkUJ2cPIY3fJTot8w=w120-h120-l90-rj",
+              "width": 120,
+              "height": 120
+            },
+            {
+              "url": "https://yt3.googleusercontent.com/uXKK35cXD2s-R01LA8keANLGHZgNLVntHl7qjdjdGJwTd77BsZUDXCGdfzlcWYtE8RkUJ2cPIY3fJTot8w=w60-h60-l90-rj",
+              "width": 60,
+              "height": 60
+            }
+          ]
+        }
+      },
+      {
+        "type": "MusicResponsiveListItem",
+        "item_type": "song",
+        "id": "DjcCQsRCHUs",
+        "title": "Hungry Like the Wolf (2009 Remaster)",
+        "artists": [
+          {
+            "name": "Duran Duran",
+            "channel_id": "UC7d6hou24HcG5sA2lwTgV0A"
+          }
+        ],
+        "duration": {
+          "text": "3:41",
+          "seconds": 221
+        },
+        "album": {
+          "id": "MPREb_RUR0rUOX6ug",
+          "name": "Rio (Collector's Edition)"
+        },
+        "thumbnail": {
+          "contents": [
+            {
+              "url": "https://yt3.googleusercontent.com/sT1ilPCDHzAqlHo8frehgGSAmmibPhXHN0ogVgtPMcjWd2LBkiaFFyHS6zVki-MjAxzPFJY2imJDMNRT=w120-h120-l90-rj",
+              "width": 120,
+              "height": 120
+            },
+            {
+              "url": "https://yt3.googleusercontent.com/sT1ilPCDHzAqlHo8frehgGSAmmibPhXHN0ogVgtPMcjWd2LBkiaFFyHS6zVki-MjAxzPFJY2imJDMNRT=w60-h60-l90-rj",
+              "width": 60,
+              "height": 60
+            }
+          ]
+        }
+      },
+      {
+        "type": "MusicResponsiveListItem",
+        "item_type": "song",
+        "id": "3fZFR3RnnJY",
+        "title": "Hungry Like the Wolf (Night Version)",
+        "artists": [
+          {
+            "name": "Duran Duran",
+            "channel_id": "UC7d6hou24HcG5sA2lwTgV0A"
+          }
+        ],
+        "duration": {
+          "text": "5:14",
+          "seconds": 314
+        },
+        "album": {
+          "id": "MPREb_WZvCpuqjdpz",
+          "name": "Hungry Like the Wolf"
+        },
+        "thumbnail": {
+          "contents": [
+            {
+              "url": "https://yt3.googleusercontent.com/uXKK35cXD2s-R01LA8keANLGHZgNLVntHl7qjdjdGJwTd77BsZUDXCGdfzlcWYtE8RkUJ2cPIY3fJTot8w=w120-h120-l90-rj",
+              "width": 120,
+              "height": 120
+            },
+            {
+              "url": "https://yt3.googleusercontent.com/uXKK35cXD2s-R01LA8keANLGHZgNLVntHl7qjdjdGJwTd77BsZUDXCGdfzlcWYtE8RkUJ2cPIY3fJTot8w=w60-h60-l90-rj",
+              "width": 60,
+              "height": 60
+            }
+          ]
+        }
+      },
+      {
+        "type": "MusicResponsiveListItem",
+        "item_type": "song",
+        "id": "M6wVJOrxsfo",
+        "title": "Hungry Like the Wolf (Night Version) [2009 Remaster] (Night Version; 2009 Remaster)",
+        "artists": [
+          {
+            "name": "Duran Duran",
+            "channel_id": "UC7d6hou24HcG5sA2lwTgV0A"
+          }
+        ],
+        "duration": {
+          "text": "5:12",
+          "seconds": 312
+        },
+        "album": {
+          "id": "MPREb_RUR0rUOX6ug",
+          "name": "Rio (Collector's Edition)"
+        },
+        "thumbnail": {
+          "contents": [
+            {
+              "url": "https://yt3.googleusercontent.com/sT1ilPCDHzAqlHo8frehgGSAmmibPhXHN0ogVgtPMcjWd2LBkiaFFyHS6zVki-MjAxzPFJY2imJDMNRT=w120-h120-l90-rj",
+              "width": 120,
+              "height": 120
+            },
+            {
+              "url": "https://yt3.googleusercontent.com/sT1ilPCDHzAqlHo8frehgGSAmmibPhXHN0ogVgtPMcjWd2LBkiaFFyHS6zVki-MjAxzPFJY2imJDMNRT=w60-h60-l90-rj",
+              "width": 60,
+              "height": 60
+            }
+          ]
+        }
+      },
+      {
+        "type": "MusicResponsiveListItem",
+        "item_type": "song",
+        "id": "A-H-0p5RKc8",
+        "title": "Hungry Like the Wolf",
+        "artists": [
+          {
+            "name": "Duran Duran",
+            "channel_id": "UC7d6hou24HcG5sA2lwTgV0A"
+          }
+        ],
+        "duration": {
+          "text": "3:26",
+          "seconds": 206
+        },
+        "album": {
+          "id": "MPREb_Pwkd4j70sCv",
+          "name": "Decade"
+        },
+        "thumbnail": {
+          "contents": [
+            {
+              "url": "https://yt3.googleusercontent.com/GjV_SFVwEE7bb-gCYe_2LGtSqXVR1kh0MeQj4jimCPtYw8gS8uzBfw9R82PWfZQsQnVwNdZvjh4VPJLF=w120-h120-l90-rj",
+              "width": 120,
+              "height": 120
+            },
+            {
+              "url": "https://yt3.googleusercontent.com/GjV_SFVwEE7bb-gCYe_2LGtSqXVR1kh0MeQj4jimCPtYw8gS8uzBfw9R82PWfZQsQnVwNdZvjh4VPJLF=w60-h60-l90-rj",
+              "width": 60,
+              "height": 60
+            }
+          ]
+        }
+      },
+      {
+        "type": "MusicResponsiveListItem",
+        "item_type": "song",
+        "id": "I3DZLdVMlhM",
+        "title": "Hungry Like the Wolf (US Remix) [2009 Remaster] (US Remix; 2009 Remaster)",
+        "artists": [
+          {
+            "name": "Duran Duran",
+            "channel_id": "UC7d6hou24HcG5sA2lwTgV0A"
+          }
+        ],
+        "duration": {
+          "text": "4:04",
+          "seconds": 244
+        },
+        "album": {
+          "id": "MPREb_WZvCpuqjdpz",
+          "name": "Hungry Like the Wolf"
+        },
+        "thumbnail": {
+          "contents": [
+            {
+              "url": "https://yt3.googleusercontent.com/uXKK35cXD2s-R01LA8keANLGHZgNLVntHl7qjdjdGJwTd77BsZUDXCGdfzlcWYtE8RkUJ2cPIY3fJTot8w=w120-h120-l90-rj",
+              "width": 120,
+              "height": 120
+            },
+            {
+              "url": "https://yt3.googleusercontent.com/uXKK35cXD2s-R01LA8keANLGHZgNLVntHl7qjdjdGJwTd77BsZUDXCGdfzlcWYtE8RkUJ2cPIY3fJTot8w=w60-h60-l90-rj",
+              "width": 60,
+              "height": 60
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "songsLive": {
+    "query": "Legião Urbana Tempo Perdido ao vivo",
+    "type": "song",
+    "contents": [
+      {
+        "type": "MusicResponsiveListItem",
+        "item_type": "song",
+        "id": "qFNYL-mHugU",
+        "title": "Tempo Perdido (Ao Vivo)",
+        "artists": [
+          {
+            "name": "Legiao Urbana",
+            "channel_id": "UC7j6BgbBpZ5oOZAoX-gIHFQ"
+          }
+        ],
+        "duration": {
+          "text": "4:11",
+          "seconds": 251
+        },
+        "album": {
+          "id": "MPREb_19Xq2pZdZOq",
+          "name": "Como É Que Se Diz Eu Te Amo - Show Completo (Ao Vivo / Vol. 1 & 2)"
+        },
+        "thumbnail": {
+          "contents": [
+            {
+              "url": "https://yt3.googleusercontent.com/a20kNkDgvpKcQ5KIyZRjUISjEspJ5ZbkiCoAmyDItSu3kHkJOPdVxhWJqSac7ccZ3rIU2RZ76Gwv-fHn=w120-h120-l90-rj",
+              "width": 120,
+              "height": 120
+            },
+            {
+              "url": "https://yt3.googleusercontent.com/a20kNkDgvpKcQ5KIyZRjUISjEspJ5ZbkiCoAmyDItSu3kHkJOPdVxhWJqSac7ccZ3rIU2RZ76Gwv-fHn=w60-h60-l90-rj",
+              "width": 60,
+              "height": 60
+            }
+          ]
+        }
+      },
+      {
+        "type": "MusicResponsiveListItem",
+        "item_type": "song",
+        "id": "n9u28FFxuYE",
+        "title": "Tempo Perdido (Live)",
+        "artists": [
+          {
+            "name": "Legiao Urbana",
+            "channel_id": "UC7j6BgbBpZ5oOZAoX-gIHFQ"
+          }
+        ],
+        "duration": {
+          "text": "4:54",
+          "seconds": 294
+        },
+        "album": {
+          "id": "MPREb_yz0zopoUaiy",
+          "name": "As Quatro Estações - Ao Vivo (Live)"
+        },
+        "thumbnail": {
+          "contents": [
+            {
+              "url": "https://yt3.googleusercontent.com/dythKoeilf-S8iG4nQJE9eAj1sWOifokr-uIlHGhNw4mBGp533844s62ygWrwZepF0KWk9Fc0nvFaSYR5w=w120-h120-l90-rj",
+              "width": 120,
+              "height": 120
+            },
+            {
+              "url": "https://yt3.googleusercontent.com/dythKoeilf-S8iG4nQJE9eAj1sWOifokr-uIlHGhNw4mBGp533844s62ygWrwZepF0KWk9Fc0nvFaSYR5w=w60-h60-l90-rj",
+              "width": 60,
+              "height": 60
+            }
+          ]
+        }
+      },
+      {
+        "type": "MusicResponsiveListItem",
+        "item_type": "song",
+        "id": "ex0RMFQbMTo",
+        "title": "Tempo Perdido (Ao Vivo)",
+        "artists": [
+          {
+            "name": "Victor Cena",
+            "channel_id": "UCO5Lw2n2IfRhhAn-kHFar1g"
+          }
+        ],
+        "duration": {
+          "text": "4:09",
+          "seconds": 249
+        },
+        "album": {
+          "id": "MPREb_nEeRTZMHcJ2",
+          "name": "Ao Vivo em Sp"
+        },
+        "thumbnail": {
+          "contents": [
+            {
+              "url": "https://yt3.googleusercontent.com/HrFGdDeitz33Zc-43tmkwcldLvSfG4P5nngH8xe_bxk3zZqv5Mcr-SdsuRb_7tCpOwTlk9H8zBmvU8WEdg=w120-h120-l90-rj",
+              "width": 120,
+              "height": 120
+            },
+            {
+              "url": "https://yt3.googleusercontent.com/HrFGdDeitz33Zc-43tmkwcldLvSfG4P5nngH8xe_bxk3zZqv5Mcr-SdsuRb_7tCpOwTlk9H8zBmvU8WEdg=w60-h60-l90-rj",
+              "width": 60,
+              "height": 60
+            }
+          ]
+        }
+      },
+      {
+        "type": "MusicResponsiveListItem",
+        "item_type": "song",
+        "id": "1KY2JE3VAvw",
+        "title": "Tempo Perdido",
+        "artists": [
+          {
+            "name": "Péricles",
+            "channel_id": "UCfgGWpl_MgFXlk1hwYiArgQ"
+          }
+        ],
+        "duration": {
+          "text": "3:25",
+          "seconds": 205
+        },
+        "album": {
+          "id": "MPREb_ez0omnfexQ4",
+          "name": "Sensações"
+        },
+        "thumbnail": {
+          "contents": [
+            {
+              "url": "https://yt3.googleusercontent.com/bCZrdqeRxIXDfsPfUrwu0pMe9KUiFlqPxPZFNhAccKSaalH02fRPjARXDc10Sjd5x6wdPafuu22rz_Y=w120-h120-l90-rj",
+              "width": 120,
+              "height": 120
+            },
+            {
+              "url": "https://yt3.googleusercontent.com/bCZrdqeRxIXDfsPfUrwu0pMe9KUiFlqPxPZFNhAccKSaalH02fRPjARXDc10Sjd5x6wdPafuu22rz_Y=w60-h60-l90-rj",
+              "width": 60,
+              "height": 60
+            }
+          ]
+        }
+      },
+      {
+        "type": "MusicResponsiveListItem",
+        "item_type": "song",
+        "id": "cMUnbetU3IU",
+        "title": "Pais e Filhos (Ao Vivo)",
+        "artists": [
+          {
+            "name": "Legiao Urbana",
+            "channel_id": "UC7j6BgbBpZ5oOZAoX-gIHFQ"
+          }
+        ],
+        "duration": {
+          "text": "4:42",
+          "seconds": 282
+        },
+        "album": {
+          "id": "MPREb_19Xq2pZdZOq",
+          "name": "Como É Que Se Diz Eu Te Amo - Show Completo (Ao Vivo / Vol. 1 & 2)"
+        },
+        "thumbnail": {
+          "contents": [
+            {
+              "url": "https://yt3.googleusercontent.com/a20kNkDgvpKcQ5KIyZRjUISjEspJ5ZbkiCoAmyDItSu3kHkJOPdVxhWJqSac7ccZ3rIU2RZ76Gwv-fHn=w120-h120-l90-rj",
+              "width": 120,
+              "height": 120
+            },
+            {
+              "url": "https://yt3.googleusercontent.com/a20kNkDgvpKcQ5KIyZRjUISjEspJ5ZbkiCoAmyDItSu3kHkJOPdVxhWJqSac7ccZ3rIU2RZ76Gwv-fHn=w60-h60-l90-rj",
+              "width": 60,
+              "height": 60
+            }
+          ]
+        }
+      },
+      {
+        "type": "MusicResponsiveListItem",
+        "item_type": "song",
+        "id": "VUc-ND1Cb3Q",
+        "title": "Meninos E Meninas",
+        "artists": [
+          {
+            "name": "Legiao Urbana",
+            "channel_id": "UC7j6BgbBpZ5oOZAoX-gIHFQ"
+          }
+        ],
+        "duration": {
+          "text": "3:24",
+          "seconds": 204
+        },
+        "album": {
+          "id": "MPREb_PI0usgKFpHo",
+          "name": "As Quatro Estações"
+        },
+        "thumbnail": {
+          "contents": [
+            {
+              "url": "https://yt3.googleusercontent.com/b97lqo_A9yljICFliF1EVUIuGY28PArHWqdj2ZdfnEKNnPlOs6BhB2YbX5DiHRmI5ywhSyhhK7D8nNY-=w120-h120-l90-rj",
+              "width": 120,
+              "height": 120
+            },
+            {
+              "url": "https://yt3.googleusercontent.com/b97lqo_A9yljICFliF1EVUIuGY28PArHWqdj2ZdfnEKNnPlOs6BhB2YbX5DiHRmI5ywhSyhhK7D8nNY-=w60-h60-l90-rj",
+              "width": 60,
+              "height": 60
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "videos": {
+    "query": "Nirvana About a Girl Live MTV Unplugged",
+    "type": "video",
+    "contents": [
+      {
+        "type": "MusicResponsiveListItem",
+        "item_type": "video",
+        "id": "AhcttcXcRYY",
+        "title": "About A Girl 1993/Live On MTV Unplugged",
+        "authors": [
+          {
+            "name": "Nirvana",
+            "channel_id": "UCrPe3hLA51968GwxHSZ1llw"
+          }
+        ],
+        "duration": {
+          "text": "3:05",
+          "seconds": 185
+        },
+        "views": "133M views",
+        "thumbnail": {
+          "contents": [
+            {
+              "url": "https://i.ytimg.com/vi/AhcttcXcRYY/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3lNV_49FhP4H37g-HYdauH65hHgHw",
+              "width": 400,
+              "height": 225
+            }
+          ]
+        }
+      },
+      {
+        "type": "MusicResponsiveListItem",
+        "item_type": "video",
+        "id": "_24pJQUj7zg",
+        "title": "About A Girl (Live On MTV Unplugged, 1993 / Unedited)",
+        "authors": [
+          {
+            "name": "Nirvana",
+            "channel_id": "UCrPe3hLA51968GwxHSZ1llw"
+          }
+        ],
+        "duration": {
+          "text": "4:24",
+          "seconds": 264
+        },
+        "views": "86M views",
+        "thumbnail": {
+          "contents": [
+            {
+              "url": "https://i.ytimg.com/vi/_24pJQUj7zg/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3noYMnh0ldk8sqgoNtYkqy2lQQHGw",
+              "width": 400,
+              "height": 225
+            }
+          ]
+        }
+      },
+      {
+        "type": "MusicResponsiveListItem",
+        "item_type": "video",
+        "id": "PI619nK4Fik",
+        "title": "Nirvana - My Girl (Where Did You Sleep Last Night) Unplugged ... Vídeo HD",
+        "authors": [
+          {
+            "name": "Cesar Rojas Laiza",
+            "channel_id": "UC3l9u915_lMZHC9C6Oe8Bzg"
+          }
+        ],
+        "duration": {
+          "text": "8:58",
+          "seconds": 538
+        },
+        "views": "58K views",
+        "thumbnail": {
+          "contents": [
+            {
+              "url": "https://i.ytimg.com/vi/PI619nK4Fik/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3nI3iVnHVV1R0dq2YMzHMBzEley1g",
+              "width": 400,
+              "height": 225
+            }
+          ]
+        }
+      },
+      {
+        "type": "MusicResponsiveListItem",
+        "item_type": "video",
+        "id": "Z05qiPnLpMM",
+        "title": "Lithium",
+        "authors": [
+          {
+            "name": "Nirvana",
+            "channel_id": "UCrPe3hLA51968GwxHSZ1llw"
+          }
+        ],
+        "duration": {
+          "text": "4:14",
+          "seconds": 254
+        },
+        "views": "17M views",
+        "thumbnail": {
+          "contents": [
+            {
+              "url": "https://i.ytimg.com/vi/Z05qiPnLpMM/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3mW_WPCjp-t5jEfoZLAvf9cn9RokQ",
+              "width": 400,
+              "height": 225
+            }
+          ]
+        }
+      },
+      {
+        "type": "MusicResponsiveListItem",
+        "item_type": "video",
+        "id": "4TsqlT0rfJI",
+        "title": "Rape Me (Live & Loud)",
+        "authors": [
+          {
+            "name": "Nirvana",
+            "channel_id": "UCrPe3hLA51968GwxHSZ1llw"
+          }
+        ],
+        "duration": {
+          "text": "2:39",
+          "seconds": 159
+        },
+        "views": "19M views",
+        "thumbnail": {
+          "contents": [
+            {
+              "url": "https://i.ytimg.com/vi/4TsqlT0rfJI/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3mcyi0Jca4eowd6ipEX039y6KbjBQ",
+              "width": 400,
+              "height": 225
+            }
+          ]
+        }
+      },
+      {
+        "type": "MusicResponsiveListItem",
+        "item_type": "video",
+        "id": "fUYXpnl-dKw",
+        "title": "All Apologies (Live & Loud)",
+        "authors": [
+          {
+            "name": "Nirvana",
+            "channel_id": "UCrPe3hLA51968GwxHSZ1llw"
+          }
+        ],
+        "duration": {
+          "text": "3:31",
+          "seconds": 211
+        },
+        "views": "2.2M views",
+        "thumbnail": {
+          "contents": [
+            {
+              "url": "https://i.ytimg.com/vi/fUYXpnl-dKw/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3lo5iZ6fJS6Mb-6LuzTm2_YVK5aSw",
+              "width": 400,
+              "height": 225
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -14,8 +14,13 @@ export type Candidate = {
   durationMs?: number;
   kind: 'song' | 'video';
   thumbnailUrl?: string;
+  /** Só existe em resultados do tipo song. */
+  album?: string;
   score: number;
 };
+
+/** Candidato como veio da busca, ainda sem nota. */
+export type RawCandidate = Omit<Candidate, 'score'>;
 
 /** Resultado do casamento de uma faixa com os candidatos do YouTube. */
 export type MatchResult = {
@@ -26,6 +31,8 @@ export type MatchResult = {
   /** Top N, ordenados por score. */
   candidates: Candidate[];
   resolvedBy: 'score' | 'llm' | 'user';
+  /** Mensagem para o usuário quando a busca desta faixa falhou (diferente de não achar nada). */
+  error?: string;
 };
 
 export type HealthResponse = {
