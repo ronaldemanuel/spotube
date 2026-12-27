@@ -1,7 +1,9 @@
 node_modules
 dist
+dist-server
 coverage
-.vercel
+playwright-report
+test-results
 *.tsbuildinfo
 
 # env (só o exemplo é versionado)

@@ -1,0 +1,18 @@
+name: spotube
+
+services:
+  spotube:
+    # Uma instância só: o limite de ritmo das buscas no YouTube Music fica na memória do processo.
+    image: ghcr.io/ronaldemanuel/spotube:latest
+    container_name: spotube
+    restart: unless-stopped
+    ports:
+      # Só na própria máquina; o acesso de fora é pelo Tailscale Serve, com HTTPS.
+      # Não troque por "8787:8080" numa VPS: portas publicadas pelo Docker ignoram o ufw.
+      - "127.0.0.1:8787:8080"
+    environment:
+      # Valores vêm do arquivo .env ao lado deste, ou são preenchidos na tela do CasaOS.
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      # Opcional: pede usuário e senha para abrir o app (defina os dois).
+      BASIC_AUTH_USER: ${BASIC_AUTH_USER:-}
+      BASIC_AUTH_PASSWORD: ${BASIC_AUTH_PASSWORD:-}
