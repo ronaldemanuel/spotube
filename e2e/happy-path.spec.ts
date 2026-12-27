@@ -152,6 +152,6 @@ test('o texto do link "Abrir no YouTube" continua legível no hover', async ({ p
   const link = page.getByRole('link', { name: 'Abrir no YouTube' });
   await link.hover();
 
-  // --on-accent no tema claro; sem a regra de `a.btn-primary:hover` o texto fica da cor do fundo.
+  // Branco sobre o vermelho; sem a regra de `a.btn-primary:hover` o texto fica da cor do fundo.
   await expect(link).toHaveCSS('color', 'rgb(255, 255, 255)');
 });

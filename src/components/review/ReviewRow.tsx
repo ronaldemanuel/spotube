@@ -59,9 +59,11 @@ export const ReviewRow = memo(function ReviewRow({
       </div>
 
       <div className="splice">
-        <span className="sr-only">Confiança: </span>
-        {removed ? 'Removida' : STATUS_LABEL[status]}
-        {showPercent && <span>{Math.round(result.confidence * 100)}%</span>}
+        <span className="splice-label">
+          <span className="sr-only">Confiança: </span>
+          {removed ? 'Removida' : STATUS_LABEL[status]}
+          {showPercent && ` ${Math.round(result.confidence * 100)}%`}
+        </span>
       </div>
 
       <div className="video-side">

@@ -1,34 +1,32 @@
 /*
- * Spotube: uma bancada de dublagem de fita. Cada faixa é um par (original → vídeo) unido por uma
- * "emenda" no meio, cujo traço diz o quanto o par é confiável.
+ * Spotube: o visual sai da logo. Verde é a origem (Spotify), vermelho é o destino (YouTube) e os
+ * pixels no meio são a conversão. Tudo em blocos sólidos: sem sombra, sem degradê, sem fio fino.
  */
 :root {
   color-scheme: light dark;
 
-  --bg: #e9edf0;
-  --surface: #ffffff;
-  --surface-2: #f2f5f7;
-  --ink: #17222b;
-  --muted: #495967;
-  --line: #c8d2da;
-  --line-strong: #6f7e8b;
-  --accent: #0a5c75;
-  --accent-hover: #07485c;
-  --on-accent: #ffffff;
-  --ok: #1c6637;
-  --warn: #7a4f00;
-  --bad: #a1261d;
-  --info-bg: #dfeef4;
-  --warn-bg: #fbefd3;
-  --bad-bg: #fbe7e4;
-  --ok-bg: #e2f1e7;
+  /* Cores da logo, iguais nos dois temas. */
+  --green: #1db954;
+  --red: #ff0000;
+  --black: #000000;
+  --white: #ffffff;
+  /* O vermelho puro não dá contraste AA com texto branco pequeno; este dá. */
+  --red-solid: #e00000;
+  --red-solid-hover: #b00000;
 
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-title: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, 'Noto Serif', serif;
+  --bg: var(--white);
+  --surface: #f0f0f0;
+  --surface-2: #dcdcdc;
+  --ink: var(--black);
+  --on-ink: var(--white);
+  --muted: #545454;
+  --bad: #c40000;
+
+  --font: 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --text-s: 0.8125rem;
-  --text-m: 0.9375rem;
-  --text-l: 1.1875rem;
-  --text-xl: 1.625rem;
+  --text-m: 1rem;
+  --text-l: 1.625rem;
+  --text-xl: clamp(2.25rem, 1.4rem + 3.6vw, 3.5rem);
 
   --s1: 0.25rem;
   --s2: 0.5rem;
@@ -36,10 +34,11 @@
   --s4: 1rem;
   --s5: 1.5rem;
   --s6: 2.5rem;
-  --radius-control: 6px;
-  --radius-card: 10px;
+  --radius-control: 8px;
+  --radius-row: 12px;
+  --radius-panel: 24px;
 
-  font-family: var(--font-body);
+  font-family: var(--font);
   font-size: 100%;
   line-height: 1.45;
   background: var(--bg);
@@ -48,23 +47,13 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f151a;
-    --surface: #172028;
-    --surface-2: #1e2933;
-    --ink: #e5ecf1;
-    --muted: #a5b5c2;
-    --line: #31404c;
-    --line-strong: #70828f;
-    --accent: #6fc6df;
-    --accent-hover: #93d6e9;
-    --on-accent: #05212b;
-    --ok: #82d49d;
-    --warn: #ecc069;
-    --bad: #ffa096;
-    --info-bg: #15303b;
-    --warn-bg: #352a12;
-    --bad-bg: #3b1e1c;
-    --ok-bg: #163222;
+    --bg: var(--black);
+    --surface: #1c1c1c;
+    --surface-2: #363636;
+    --ink: var(--white);
+    --on-ink: var(--black);
+    --muted: #b4b4b4;
+    --bad: #ff7a70;
   }
 }
 
@@ -84,8 +73,10 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-family: var(--font-title);
-  line-height: 1.2;
+  font-weight: 800;
+  font-stretch: 115%;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -98,6 +89,11 @@ h3 {
   font-size: var(--text-m);
 }
 
+/* O título só recebe foco por código, ao trocar de passo: não é um controle. */
+h2:focus-visible {
+  outline: none;
+}
+
 p {
   margin: 0;
   max-width: 70ch;
@@ -105,12 +101,13 @@ p {
 }
 
 a {
-  color: var(--accent);
+  color: inherit;
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.15em;
 }
 
 a:hover {
-  color: var(--accent-hover);
+  text-decoration-color: var(--red);
 }
 
 /* Controles */
@@ -120,25 +117,29 @@ button,
   align-items: center;
   justify-content: center;
   gap: var(--s2);
-  min-height: 2.25rem;
-  padding: var(--s1) var(--s3);
-  border: 1px solid var(--line-strong);
+  min-height: 2.5rem;
+  padding: var(--s2) var(--s4);
+  border: 0;
   border-radius: var(--radius-control);
-  background: var(--surface);
+  background: var(--surface-2);
   color: var(--ink);
   font: inherit;
-  font-weight: 550;
+  font-weight: 700;
+  line-height: 1.2;
   cursor: pointer;
   touch-action: manipulation;
   transition:
     background-color 120ms,
-    border-color 120ms;
+    color 120ms;
 }
 
-button:hover:not(:disabled),
-.btn:hover {
-  background: var(--surface-2);
-  border-color: var(--ink);
+/* Só com mouse: no toque, o hover fica preso e o botão pareceria ativado. */
+@media (hover: hover) {
+  button:hover:not(:disabled),
+  .btn:hover {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
 }
 
 button:disabled {
@@ -147,14 +148,13 @@ button:disabled {
 }
 
 .btn-primary {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--red-solid);
+  color: var(--white);
 }
 
 .btn-primary:hover:not(:disabled) {
-  border-color: var(--accent-hover);
-  background: var(--accent-hover);
+  background: var(--red-solid-hover);
+  color: var(--white);
 }
 
 /* Link com cara de botão: sem isto, `a:hover` pinta o texto da mesma cor do fundo. */
@@ -163,24 +163,26 @@ a.btn {
 }
 
 a.btn-primary:hover {
-  color: var(--on-accent);
+  background: var(--red-solid-hover);
+  color: var(--white);
 }
 
 .btn-quiet {
-  border-color: transparent;
   background: transparent;
-  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
 }
 
 input[type='text'],
 input[type='url'],
 textarea {
   width: 100%;
-  min-height: 2.5rem;
+  min-height: 3rem;
   padding: var(--s2) var(--s3);
-  border: 1px solid var(--line-strong);
+  border: 2px solid var(--ink);
   border-radius: var(--radius-control);
-  background: var(--surface);
+  background: var(--bg);
   color: var(--ink);
   font: inherit;
   /* 16px evita o zoom automático do iOS ao focar. */
@@ -193,10 +195,11 @@ textarea {
 
 input[type='checkbox'],
 input[type='radio'] {
-  width: 1.05rem;
-  height: 1.05rem;
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
   margin: 0;
-  accent-color: var(--accent);
+  accent-color: var(--green);
 }
 
 [aria-invalid='true'] {
@@ -204,7 +207,7 @@ input[type='radio'] {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus, var(--ink));
   outline-offset: 2px;
 }
 
@@ -217,12 +220,12 @@ fieldset {
 
 legend {
   padding: 0;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* Estrutura */
 .container {
-  max-width: 56rem;
+  max-width: 64rem;
   margin: 0 auto;
   padding: var(--s5) var(--s4) var(--s6);
   display: grid;
@@ -232,41 +235,97 @@ legend {
 
 .app-header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--s1) var(--s4);
-  padding-bottom: var(--s3);
-  border-bottom: 2px solid var(--ink);
+  align-items: center;
+  gap: var(--s3);
+}
+
+.app-logo {
+  width: auto;
+  height: 3rem;
 }
 
 .app-title {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s2);
-  font-size: var(--text-xl);
+  font-size: var(--text-l);
 }
 
-/* Os dois carretéis da fita. */
-.app-title::before {
-  content: '';
-  width: 1.7em;
-  height: 0.75em;
-  background:
-    radial-gradient(circle closest-side, transparent 32%, var(--accent) 36% 96%, transparent) left /
-      0.75em 0.75em no-repeat,
-    radial-gradient(circle closest-side, transparent 32%, var(--accent) 36% 96%, transparent) right /
-      0.75em 0.75em no-repeat;
-}
-
-.app-lede,
 .muted {
   color: var(--muted);
 }
 
+/* Entrada: o painel é a própria conversão, do verde ao vermelho. */
+.hero {
+  --ink: var(--black);
+  --on-ink: var(--white);
+  --bg: var(--white);
+  --muted: var(--black);
+  color-scheme: light;
+  display: grid;
+  align-content: center;
+  gap: var(--s4);
+  min-height: 27.5rem;
+  padding: var(--s6) 22rem var(--s6) var(--s6);
+  border-radius: var(--radius-panel);
+  background: var(--green) url('./assets/seam.svg') right top / 320px 480px repeat-y;
+  color: var(--ink);
+}
+
+.hero h2 {
+  font-size: var(--text-xl);
+  font-stretch: 125%;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.hero .url-form {
+  margin-top: var(--s3);
+}
+
+.hero .btn-primary {
+  min-height: 3rem;
+  padding-inline: var(--s5);
+  background: var(--black);
+}
+
+@media (hover: hover) {
+  .hero .btn-primary:hover:not(:disabled) {
+    background: var(--white);
+    color: var(--black);
+  }
+}
+
+/* No toque, mantém o preto em vez do vermelho do hover padrão. */
+@media (hover: none) {
+  .hero .btn-primary:hover:not(:disabled) {
+    background: var(--black);
+  }
+}
+
+/* Desabilitado sem transparência: no verde, o texto apagado ficaria ilegível. */
+.hero .btn-primary:disabled {
+  opacity: 1;
+}
+
+.hero .field-error {
+  justify-self: start;
+  margin-top: var(--s2);
+  padding: var(--s1) var(--s2);
+  border-radius: var(--radius-control);
+  background: var(--black);
+  color: var(--white);
+}
+
+.hero [aria-invalid='true'] {
+  border-color: var(--black) !important;
+  box-shadow: 0 0 0 2px var(--black);
+}
+
+.hero [aria-invalid='true']:focus-visible {
+  box-shadow: none;
+}
+
 .card {
-  padding: var(--s4);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
+  padding: var(--s5);
+  border-radius: var(--radius-panel);
   background: var(--surface);
 }
 
@@ -274,6 +333,16 @@ legend {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--s4);
+}
+
+/* Título de tela, fora de um painel. */
+.stack > h2 {
+  margin-top: var(--s4);
+  font-size: clamp(1.875rem, 1.4rem + 2vw, 2.5rem);
+}
+
+.stack > h2 + .muted {
+  margin-top: calc(var(--s2) * -1);
 }
 
 .actions {
@@ -300,7 +369,7 @@ legend {
 }
 
 .field-label {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .field-hint {
@@ -338,22 +407,28 @@ legend {
 }
 
 .progress {
-  height: 0.625rem;
+  --cell: 0.75rem;
+  height: calc(var(--cell) * 3);
   overflow: hidden;
-  border: 1px solid var(--line-strong);
-  border-radius: 99px;
-  background: var(--surface-2);
+  background: var(--green);
+  /* Recorta a barra em pixels: o verde vira vermelho conforme as faixas passam. */
+  mask:
+    linear-gradient(90deg, #000 calc(100% - 2px), transparent 0) 0 0 / var(--cell) var(--cell),
+    linear-gradient(#000 calc(100% - 2px), transparent 0) 0 0 / var(--cell) var(--cell);
+  mask-composite: intersect;
 }
 
 .progress-bar {
   height: 100%;
-  background: var(--accent);
+  background: var(--red);
   transform-origin: left;
   transition: transform 250ms ease-out;
 }
 
 .progress-count {
-  color: var(--muted);
+  font-size: var(--text-l);
+  font-weight: 800;
+  font-stretch: 115%;
   font-variant-numeric: tabular-nums;
 }
 
@@ -365,20 +440,21 @@ legend {
   justify-content: space-between;
   gap: var(--s3);
   padding: var(--s3) var(--s4);
-  border-left: 4px solid var(--accent);
-  border-radius: var(--radius-control);
-  background: var(--info-bg);
+  border-radius: var(--radius-row);
+  background: var(--surface);
   overflow-wrap: anywhere;
 }
 
 .notice-warning {
-  border-color: var(--warn);
-  background: var(--warn-bg);
+  --focus: var(--on-ink);
+  background: var(--ink);
+  color: var(--on-ink);
 }
 
 .notice-error {
-  border-color: var(--bad);
-  background: var(--bad-bg);
+  --focus: var(--white);
+  background: var(--red-solid);
+  color: var(--white);
 }
 
 .notice-body {
@@ -390,10 +466,13 @@ legend {
   display: block;
 }
 
-.notice .btn-quiet,
-.resume-banner .btn-quiet {
-  color: var(--ink);
-  text-decoration: underline;
+.notice .btn-quiet {
+  color: inherit;
+}
+
+.notice .btn-quiet:hover:not(:disabled) {
+  background: var(--white);
+  color: var(--black);
 }
 
 /* Revisão */
@@ -412,6 +491,7 @@ legend {
 }
 
 .review-counts {
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
@@ -424,62 +504,25 @@ legend {
 }
 
 .review-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s2);
   margin: 0;
   padding: 0;
   list-style: none;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  background: var(--surface);
 }
 
 .review-row {
-  --tone: var(--ok);
   display: grid;
   grid-template-columns: minmax(0, 1fr) 7rem minmax(0, 1.35fr);
   align-items: center;
-  gap: var(--s1) var(--s3);
-  padding: var(--s3);
+  gap: var(--s2) var(--s4);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--radius-row);
+  background: var(--surface);
   /* Mantém 100 linhas fluidas: o que está fora da tela não é pintado. */
   content-visibility: auto;
-  contain-intrinsic-size: auto 6rem;
-}
-
-/* O fundo colorido das linhas das pontas não pode passar dos cantos arredondados da lista. */
-.review-row:first-child {
-  border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0;
-}
-
-.review-row:last-child {
-  border-radius: 0 0 calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px);
-}
-
-.review-row:only-child {
-  border-radius: calc(var(--radius-card) - 1px);
-}
-
-.review-row + .review-row {
-  border-top: 1px solid var(--line);
-}
-
-.review-row[data-status='medium'] {
-  --tone: var(--warn);
-  background: var(--warn-bg);
-}
-
-.review-row[data-status='low'],
-.review-row[data-status='none'],
-.review-row[data-status='error'] {
-  --tone: var(--bad);
-  background: var(--bad-bg);
-}
-
-.review-row[data-status='user'] {
-  --tone: var(--accent);
-}
-
-.review-row.is-removed {
-  --tone: var(--muted);
-  background: var(--surface-2);
+  contain-intrinsic-size: auto 7.5rem;
 }
 
 .review-row.is-removed .track-original,
@@ -502,7 +545,7 @@ legend {
 .track-title,
 .video-title {
   display: block;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .track-artists,
@@ -513,32 +556,55 @@ legend {
   font-variant-numeric: tabular-nums;
 }
 
-/* A emenda: traço cheio = confiável, tracejado = conferir, pontilhado = precisa de você. */
+/* A emenda: quanto mais pixels entre o verde e o vermelho, mais confiável é o par. */
 .splice {
   display: grid;
   justify-items: center;
-  gap: var(--s1);
-  color: var(--tone);
+  gap: 0.375rem;
   font-size: var(--text-s);
-  font-weight: 650;
+  font-weight: 700;
+  line-height: 1.25;
   text-align: center;
 }
 
 .splice::before {
   content: '';
-  width: 100%;
-  border-top: 3px solid var(--tone);
+  width: 112px;
+  height: 24px;
+  background: url('./assets/splice-high.svg') center / 112px 24px no-repeat;
 }
 
 .review-row[data-status='medium'] .splice::before {
-  border-top-style: dashed;
+  background-image: url('./assets/splice-medium.svg');
 }
 
-.review-row[data-status='low'] .splice::before,
+.review-row[data-status='low'] .splice::before {
+  background-image: url('./assets/splice-low.svg');
+}
+
 .review-row[data-status='none'] .splice::before,
 .review-row[data-status='error'] .splice::before {
-  border-top-style: dotted;
-  border-top-width: 4px;
+  background-image: url('./assets/splice-none.svg');
+}
+
+.review-row.is-removed .splice::before {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.review-row:not(.is-removed):is([data-status='medium'], [data-status='low'], [data-status='none'])
+  .splice-label {
+  padding: 0.125rem var(--s2);
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.review-row[data-status='error']:not(.is-removed) .splice-label {
+  padding: 0.125rem var(--s2);
+  border-radius: 4px;
+  background: var(--red-solid);
+  color: var(--white);
 }
 
 .video-side {
@@ -562,7 +628,13 @@ legend {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: var(--s1);
+  gap: var(--s2);
+}
+
+.row-actions button {
+  min-height: 2.25rem;
+  padding: var(--s1) var(--s3);
+  font-size: 0.875rem;
 }
 
 .candidate-picker {
@@ -599,12 +671,18 @@ legend {
 }
 
 .candidate-option > button[aria-pressed='true'] {
-  border-color: var(--accent);
-  box-shadow: inset 4px 0 0 var(--accent);
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.candidate-option > button:is(:hover, [aria-pressed='true']) .track-artists {
+  color: inherit;
 }
 
 .empty-state {
-  padding: var(--s5) var(--s4);
+  padding: var(--s6) var(--s4);
+  border-radius: var(--radius-row);
+  background: var(--surface);
   color: var(--muted);
   text-align: center;
 }
@@ -619,16 +697,35 @@ legend {
 .radio-group {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s1) var(--s4);
-  margin-top: var(--s1);
+  gap: var(--s2);
+  margin-top: var(--s2);
 }
 
 .radio-option {
   display: inline-flex;
   align-items: center;
   gap: var(--s2);
-  min-height: 2.25rem;
+  min-height: 2.75rem;
+  padding: var(--s2) var(--s4);
+  border-radius: var(--radius-control);
+  background: var(--surface-2);
+  font-weight: 700;
   cursor: pointer;
+}
+
+.radio-option:has(:checked) {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+/* O anel vai no bloco inteiro: sobre o preto, o do próprio botão sumiria. */
+.radio-option:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.radio-option input:focus-visible {
+  outline: none;
 }
 
 .estimate {
@@ -642,8 +739,7 @@ legend {
   justify-content: space-between;
   gap: var(--s3);
   padding: var(--s3) var(--s4);
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-row);
   background: var(--surface);
   overflow-wrap: anywhere;
 }
@@ -661,6 +757,15 @@ legend {
   overflow-wrap: anywhere;
 }
 
+@media (max-width: 52rem) {
+  /* Sem largura para a costura ao lado do formulário: ela desce para o pé do painel. */
+  .hero {
+    min-height: 0;
+    padding: var(--s5) var(--s5) calc(140px + var(--s5));
+    background: var(--green) url('./assets/seam-h.svg') left bottom / 480px 140px repeat-x;
+  }
+}
+
 @media (max-width: 40rem) {
   .review-row {
     grid-template-columns: minmax(0, 1fr);
@@ -669,11 +774,15 @@ legend {
   .splice {
     display: flex;
     align-items: center;
+    gap: var(--s3);
   }
 
   .splice::before {
     flex: none;
-    width: 3rem;
+  }
+
+  .hero .btn-primary {
+    flex: 1 1 auto;
   }
 }
 

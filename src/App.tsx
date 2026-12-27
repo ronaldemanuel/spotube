@@ -56,16 +56,19 @@ export function App({ deps, googleConfigured = defaultGoogleConfigured }: AppPro
     case 'loading':
       content = (
         <>
-          <h2>Converter uma playlist</h2>
           {savedJob && (
             <ResumeBanner job={savedJob} onResume={conversion.resumeSaved} onDiscard={conversion.discardSaved} />
           )}
           {state.step === 'input' && state.error && <Notice tone="error">{state.error.message}</Notice>}
-          <UrlForm
-            onSubmit={conversion.submit}
-            busy={state.step === 'loading'}
-            initialValue={conversion.lastUrl}
-          />
+          <section className="hero">
+            <h2>Converter uma playlist</h2>
+            <p>Cole o link de uma playlist do Spotify para criar a playlist no YouTube.</p>
+            <UrlForm
+              onSubmit={conversion.submit}
+              busy={state.step === 'loading'}
+              initialValue={conversion.lastUrl}
+            />
+          </section>
           {!googleConfigured && <Notice tone="info">{NOTICE_CONFIG}</Notice>}
         </>
       );
@@ -165,8 +168,8 @@ export function App({ deps, googleConfigured = defaultGoogleConfigured }: AppPro
   return (
     <main className="container" ref={mainRef}>
       <header className="app-header">
+        <img className="app-logo" src="/logo.svg" alt="" width={880} height={400} />
         <h1 className="app-title">Spotube</h1>
-        <p className="app-lede">Cole o link de uma playlist do Spotify para criar a playlist no YouTube.</p>
       </header>
       <div className="stack">{content}</div>
     </main>
